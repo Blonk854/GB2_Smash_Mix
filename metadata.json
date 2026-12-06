@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix Remix GhettoBrawler II smash-remix-a",
+  "description": "A character-driven 2D arcade fighting game featuring four distinct fighters, whole-character frame-by-frame animated sprites, 60 Hz deterministic combat, and synthesized arcade audio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

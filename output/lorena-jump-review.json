@@ -1,0 +1,35 @@
+{
+  "atlasMatchesGameplayAndInspector": true,
+  "mirrored": true,
+  "noClipping": true,
+  "frameHoldTicks60Hz": [
+    12,
+    22,
+    11
+  ],
+  "jumpBounds": [
+    {
+      "frame": 0,
+      "left": 136,
+      "top": 13,
+      "right": 248,
+      "bottom": 381
+    },
+    {
+      "frame": 1,
+      "left": 124,
+      "top": 26,
+      "right": 261,
+      "bottom": 251
+    }
+  ],
+  "landBounds": [
+    {
+      "frame": 0,
+      "left": 107,
+      "top": 125,
+      "right": 276,
+      "bottom": 373
+    }
+  ]
+}

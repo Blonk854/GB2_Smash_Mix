@@ -1,0 +1,65 @@
+{
+  "atlasMatchesGameplayAndInspector": true,
+  "mirrored": true,
+  "noClipping": true,
+  "frameHoldTicks60Hz": [
+    5,
+    6,
+    6,
+    6,
+    6,
+    6,
+    10
+  ],
+  "bounds": [
+    {
+      "frame": 0,
+      "left": 136,
+      "top": 13,
+      "right": 248,
+      "bottom": 381
+    },
+    {
+      "frame": 1,
+      "left": 90,
+      "top": 36,
+      "right": 294,
+      "bottom": 323
+    },
+    {
+      "frame": 2,
+      "left": 69,
+      "top": 37,
+      "right": 316,
+      "bottom": 340
+    },
+    {
+      "frame": 3,
+      "left": 131,
+      "top": 8,
+      "right": 252,
+      "bottom": 368
+    },
+    {
+      "frame": 4,
+      "left": 69,
+      "top": 71,
+      "right": 316,
+      "bottom": 349
+    },
+    {
+      "frame": 5,
+      "left": 55,
+      "top": 94,
+      "right": 329,
+      "bottom": 338
+    },
+    {
+      "frame": 6,
+      "left": 136,
+      "top": 13,
+      "right": 248,
+      "bottom": 381
+    }
+  ]
+}

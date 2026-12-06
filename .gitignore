@@ -1,0 +1,9 @@
+node_modules/
+build/
+dist/
+coverage/
+output/rig-review/
+.DS_Store
+*.log
+.env*
+!.env.example

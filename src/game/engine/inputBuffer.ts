@@ -1,0 +1,310 @@
+import { soyNormal, soySpecial, soyThrow } from '../soyMoves';
+import { CHARACTERS } from '../characters';
+import {
+  BufferedMoveIntent,
+  CharacterConfig,
+  FighterInputBuffer,
+  FighterRuntime,
+  InputState,
+  MoveButton,
+  MoveData,
+  MoveId,
+} from '../types';
+import {
+  JUMP_BUFFER_FRAMES,
+  MOTION_WINDOW_FRAMES,
+  NORMAL_BUFFER_FRAMES,
+  SPECIAL_BUFFER_FRAMES,
+} from './constants';
+import { hasDirectionalSequence, toRelativeNumpad } from './inputs';
+
+export function createEmptyInputBuffer(): FighterInputBuffer {
+  return {
+    special: null,
+    normal: null,
+    jump: null,
+  };
+}
+
+export function clearInputBuffer(f: FighterRuntime): void {
+  f.inputBuffer.special = null;
+  f.inputBuffer.normal = null;
+  f.inputBuffer.jump = null;
+}
+
+export function decayInputBuffer(f: FighterRuntime): void {
+  const buf = f.inputBuffer;
+  if (buf.special) {
+    buf.special.ttl -= 1;
+    if (buf.special.ttl <= 0) {
+      buf.special = null;
+    }
+  }
+  if (buf.normal) {
+    buf.normal.ttl -= 1;
+    if (buf.normal.ttl <= 0) {
+      buf.normal = null;
+    }
+  }
+  if (buf.jump) {
+    buf.jump.ttl -= 1;
+    if (buf.jump.ttl <= 0) {
+      buf.jump = null;
+    }
+  }
+}
+
+export function resolveNormalMove(
+  cfg: CharacterConfig,
+  button: MoveButton,
+  crouching: boolean,
+  airborne: boolean
+): MoveData {
+  if (cfg.id === 'soy' && (airborne || crouching)) return soyNormal(cfg, button, airborne ? 'jump' : 'crouch');
+  if (airborne) {
+    return button.startsWith('a1') ? cfg.moves.airA1 : cfg.moves.airA2;
+  }
+  if (crouching) {
+    return button.startsWith('a1') ? cfg.moves.crouchA1 : cfg.moves.crouchA2;
+  }
+  return cfg.moves[button];
+}
+
+function getMoveTier(id: MoveId): number {
+  switch (id) {
+    case 'a1L':
+    case 'a2L':
+    case 'crouchA1':
+      return 1;
+    case 'a1M':
+    case 'a2M':
+      return 2;
+    case 'a1H':
+    case 'a2H':
+    case 'crouchA2':
+      return 3;
+    case 'special1':
+    case 'special2':
+    case 'special3':
+      return 4;
+    default:
+      return 0;
+  }
+}
+
+export function canChainCancel(fromMove: MoveData, toMove: MoveData): boolean {
+  if (!fromMove.cancelable || fromMove.isSpecial) return false;
+  const fromTier = getMoveTier(fromMove.id);
+  const toTier = getMoveTier(toMove.id);
+  if (fromTier === 0 || toTier === 0) return false;
+  return toTier > fromTier;
+}
+
+function detectSpecialIdForButton(
+  f: FighterRuntime,
+  input: InputState,
+  button: MoveButton,
+  airborne: boolean
+): 'special1' | 'special2' | 'special3' | null {
+  const cfg = CHARACTERS[f.charId];
+  const dir = toRelativeNumpad(input, f.facing);
+  const isA1 = button.startsWith('a1');
+  const isA2 = button.startsWith('a2');
+
+  if (airborne) {
+    // Only Lorena has an airborne special (Crescent Spin)
+    if (
+      f.charId === 'lorena' &&
+      isA1 &&
+      hasDirectionalSequence(f.inputHistory, [2, 3, 6], MOTION_WINDOW_FRAMES)
+    ) {
+      return 'special1';
+    }
+    return null;
+  }
+
+  if (f.charId === 'soy' && isA1 && hasDirectionalSequence(f.inputHistory, [6, 2, 3], MOTION_WINDOW_FRAMES)) return 'special3';
+
+  if (cfg.specialInputType === 'motion') {
+    if (isA1 && hasDirectionalSequence(f.inputHistory, [2, 3, 6], MOTION_WINDOW_FRAMES)) {
+      return 'special1';
+    }
+    if (isA2 && hasDirectionalSequence(f.inputHistory, [2, 1, 4], MOTION_WINDOW_FRAMES)) {
+      return 'special2';
+    }
+    return null;
+  }
+
+  // Charge character (Rude Dylan)
+  if (isA1 && f.chargeBackWindow > 0 && (dir === 6 || dir === 3 || dir === 9)) {
+    return 'special1';
+  }
+  if (isA2 && f.chargeDownWindow > 0 && (dir === 8 || dir === 7 || dir === 9 || input.up)) {
+    return 'special2';
+  }
+  return null;
+}
+
+function pickHighestPriorityButton(buttons: MoveButton[]): MoveButton {
+  const rank = (b: MoveButton): number => {
+    if (b.endsWith('H')) return 3;
+    if (b.endsWith('M')) return 2;
+    return 1;
+  };
+  let best = buttons[buttons.length - 1];
+  for (const btn of buttons) {
+    if (rank(btn) > rank(best)) {
+      best = btn;
+    }
+  }
+  return best;
+}
+
+/**
+ * Records fresh button/jump presses and motion completions into the fighter's
+ * input buffer. Decays existing buffer lifetimes unless frozen by hitstop.
+ */
+export function captureInputToBuffer(
+  f: FighterRuntime,
+  input: InputState,
+  pressedButtons: MoveButton[],
+  airborne: boolean,
+  freezeDecay: boolean
+): void {
+  if (!freezeDecay) {
+    decayInputBuffer(f);
+  }
+
+  const buf = f.inputBuffer;
+
+  // Capture jump tap (rising edge of up)
+  if (input.up && !f.prevInput.up) {
+    const horiz = ((input.right ? 1 : 0) - (input.left ? 1 : 0)) as -1 | 0 | 1;
+    buf.jump = {
+      horiz,
+      ttl: JUMP_BUFFER_FRAMES,
+    };
+  }
+
+  if (pressedButtons.length > 0) {
+    // Check if any newly pressed button completes a special motion/charge
+    let matchedSpecial: { id: 'special1' | 'special2' | 'special3'; button: MoveButton } | null = null;
+    for (const btn of pressedButtons) {
+      const spId = detectSpecialIdForButton(f, input, btn, airborne);
+      if (spId) {
+        matchedSpecial = { id: spId, button: btn };
+        break;
+      }
+    }
+
+    if (matchedSpecial) {
+      buf.special = {
+        kind: 'special',
+        moveId: matchedSpecial.id,
+        button: matchedSpecial.button,
+        crouching: input.down,
+        ttl: SPECIAL_BUFFER_FRAMES,
+      };
+    }
+
+    const chosenBtn = pickHighestPriorityButton(pressedButtons);
+    buf.normal = {
+      kind: 'normal',
+      moveId: resolveNormalMove(CHARACTERS[f.charId], chosenBtn, input.down, airborne).id,
+      button: chosenBtn,
+      crouching: input.down,
+      ttl: NORMAL_BUFFER_FRAMES,
+    };
+  } else if (buf.normal && !buf.special && buf.normal.ttl >= NORMAL_BUFFER_FRAMES - 2) {
+    // Allow 1-2 frame early button presses (e.g. 2 -> 3 + P -> 6) to upgrade to a motion special
+    const upgraded = detectSpecialIdForButton(f, input, buf.normal.button, airborne);
+    if (upgraded) {
+      buf.special = {
+        kind: 'special',
+        moveId: upgraded,
+        button: buf.normal.button,
+        crouching: buf.normal.crouching,
+        ttl: SPECIAL_BUFFER_FRAMES,
+      };
+    }
+  }
+}
+
+function isIntentSpecialLegal(
+  f: FighterRuntime,
+  intent: BufferedMoveIntent,
+  airborne: boolean
+): boolean {
+  if (!airborne) return true;
+  return f.charId === 'lorena' && intent.moveId === 'special1';
+}
+
+export function consumeBufferedSpecial(f: FighterRuntime, airborne: boolean): MoveData | null {
+  const sp = f.inputBuffer.special;
+  if (!sp || sp.ttl <= 0) return null;
+  if (!isIntentSpecialLegal(f, sp, airborne)) return null;
+
+  const cfg = CHARACTERS[f.charId];
+  if (cfg.specialInputType === 'charge') {
+    if (sp.moveId === 'special1') f.chargeBackWindow = 0;
+    if (sp.moveId === 'special2') f.chargeDownWindow = 0;
+  }
+
+  const move = cfg.moves[sp.moveId];
+  return move ? (f.charId === 'soy' ? soySpecial(move, sp.button) : move) : null;
+}
+
+export function consumeBufferedNormal(
+  f: FighterRuntime,
+  input: InputState,
+  airborne: boolean
+): MoveData | null {
+  const norm = f.inputBuffer.normal;
+  if (!norm || norm.ttl <= 0) return null;
+
+  const cfg = CHARACTERS[f.charId];
+  const crouching = norm.crouching || input.down;
+  if (f.charId === 'soy') {
+    if (airborne) return soyNormal(cfg, norm.button, Math.abs(f.vx) < 0.1 ? 'neutral' : 'jump');
+    if (!crouching && (f.opponentDistance ?? Infinity) < 85 && f.opponentGrounded) {
+      if ((input.left || input.right) && ['a1M', 'a1H'].includes(norm.button)) return soyThrow(cfg, norm.button, toRelativeNumpad(input, f.facing) === 4);
+      return soyNormal(cfg, norm.button, 'close');
+    }
+  }
+  return resolveNormalMove(cfg, norm.button, crouching, airborne);
+}
+
+export function consumeBufferedCancelMove(
+  f: FighterRuntime,
+  currentMove: MoveData,
+  input: InputState,
+  airborne: boolean
+): MoveData | null {
+  if (!currentMove.cancelable || !f.moveHasHit || f.stateFrame < currentMove.startup) {
+    return null;
+  }
+
+  const sp = consumeBufferedSpecial(f, airborne);
+  if (sp) return sp;
+
+  if (!airborne && f.inputBuffer.normal && f.inputBuffer.normal.ttl > 0) {
+    const candidate = resolveNormalMove(
+      CHARACTERS[f.charId],
+      f.inputBuffer.normal.button,
+      f.inputBuffer.normal.crouching || input.down,
+      false
+    );
+    if (canChainCancel(currentMove, candidate)) {
+      return candidate;
+    }
+  }
+
+  return null;
+}
+
+export function consumeBufferedJump(f: FighterRuntime): -1 | 0 | 1 | null {
+  const jmp = f.inputBuffer.jump;
+  if (!jmp || jmp.ttl <= 0) return null;
+  f.inputBuffer.jump = null;
+  return jmp.horiz;
+}
