@@ -283,6 +283,43 @@ function resolveLorenaCommandNormal(
       hitbox: { x: 22, y: -138, w: 54, h: 38 },
     };
   }
+  if (button === 'a2M') {
+    return {
+      ...cfg.moves.a2M,
+      name: 'Flip Kick',
+      anim: 'forwardAttack2M',
+      startup: 12,
+      active: 6,
+      recovery: 12,
+      damage: 80,
+      hitstun: 20,
+      blockstun: 14,
+      hitLevel: 'overhead',
+      velocityX: 3.2,
+      hitbox: { x: 18, y: -165, w: 66, h: 98 },
+    };
+  }
+  if (button === 'a2H') {
+    return {
+      ...cfg.moves.a2H,
+      name: 'Neck Breaker Kick',
+      anim: 'forwardAttack2H',
+      startup: 13,
+      active: 6,
+      recovery: 16,
+      damage: 112,
+      hitstun: 26,
+      blockstun: 17,
+      hitstop: 9,
+      knockbackX: 10,
+      knockbackY: -6,
+      knockdown: true,
+      hitLevel: 'mid',
+      cancelable: false,
+      velocityX: 4.0,
+      hitbox: { x: 10, y: -192, w: 96, h: 108 },
+    };
+  }
   return null;
 }
 

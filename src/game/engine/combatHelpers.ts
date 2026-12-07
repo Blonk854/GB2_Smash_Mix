@@ -73,20 +73,51 @@ export function advanceAnimation(f: FighterRuntime): boolean {
       : Math.min(meta.frameCount - 2, 1 + Math.floor(activeFrame / Math.max(1, m.active / (meta.frameCount - 2))));
     return true;
   }
-  if (
-    f.charId === 'lorena' &&
-    f.state === 'ATTACK' &&
-    f.currentMove &&
-    (f.animId === 'attack1L' ||
+  if (f.charId === 'lorena' && f.state === 'ATTACK' && f.currentMove) {
+    const m = f.currentMove;
+    const activeFrame = f.stateFrame - m.startup;
+    if (f.animId === 'attack2L' || f.animId === 'attack2M') {
+      if (activeFrame < 0) f.animFrame = f.stateFrame < m.startup / 2 ? 0 : 1;
+      else if (activeFrame < m.active) f.animFrame = 2;
+      else f.animFrame = activeFrame - m.active < m.recovery / 2 ? 3 : 4;
+      return true;
+    }
+    if (f.animId === 'attack2H') {
+      if (activeFrame < 0) f.animFrame = 0;
+      else if (activeFrame < m.active) f.animFrame = 1;
+      else f.animFrame = activeFrame - m.active < m.recovery / 2 ? 2 : 3;
+      return true;
+    }
+    if (f.animId === 'forwardAttack2M') {
+      if (activeFrame < 0) {
+        f.animFrame = f.stateFrame < m.startup / 3 ? 0 : f.stateFrame < (m.startup * 2) / 3 ? 1 : 2;
+      } else if (activeFrame < m.active) {
+        f.animFrame = 3;
+      } else {
+        f.animFrame = 4;
+      }
+      return true;
+    }
+    if (f.animId === 'forwardAttack2H') {
+      if (activeFrame < 0) {
+        f.animFrame = Math.min(3, Math.floor((f.stateFrame * 4) / m.startup));
+      } else if (activeFrame < m.active) {
+        f.animFrame = 4;
+      } else {
+        f.animFrame = 5;
+      }
+      return true;
+    }
+    if (
+      f.animId === 'attack1L' ||
       f.animId === 'forwardAttack1L' ||
       f.animId === 'attack1M' ||
       f.animId === 'attack1H' ||
-      f.animId === 'forwardAttack1H')
-  ) {
-    const m = f.currentMove;
-    const activeFrame = f.stateFrame - m.startup;
-    f.animFrame = activeFrame < 0 ? 0 : activeFrame < m.active ? 1 : 2;
-    return true;
+      f.animId === 'forwardAttack1H'
+    ) {
+      f.animFrame = activeFrame < 0 ? 0 : activeFrame < m.active ? 1 : 2;
+      return true;
+    }
   }
   f.animTick += 1;
   if (f.animTick >= meta.frameDuration) {

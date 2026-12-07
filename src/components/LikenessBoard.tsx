@@ -19,7 +19,7 @@ const ACTION_FRAME: Record<CharacterId, { anim: AnimationId; frame: number; labe
   soy: { anim: 'attack1L', frame: 1, label: 'Jab' },
   damian: { anim: 'special1', frame: 2, label: 'Barge' },
   dylan: { anim: 'attack2M', frame: 2, label: 'Kick' },
-  lorena: { anim: 'attack2L', frame: 1, label: 'Kick' },
+  lorena: { anim: 'attack2L', frame: 2, label: 'Kick' },
 };
 
 const ANIMATION_GROUPS: ReadonlyArray<{ label: string; ids: ReadonlyArray<AnimationId> }> = [
@@ -43,7 +43,18 @@ const ANIMATION_GROUPS: ReadonlyArray<{ label: string; ids: ReadonlyArray<Animat
   },
   {
     label: 'Standing Attacks',
-    ids: ['attack1L', 'forwardAttack1L', 'attack1M', 'attack1H', 'forwardAttack1H', 'attack2L', 'attack2M', 'attack2H'],
+    ids: [
+      'attack1L',
+      'forwardAttack1L',
+      'attack1M',
+      'attack1H',
+      'forwardAttack1H',
+      'attack2L',
+      'attack2M',
+      'forwardAttack2M',
+      'attack2H',
+      'forwardAttack2H',
+    ],
   },
   {
     label: 'Crouch & Air',

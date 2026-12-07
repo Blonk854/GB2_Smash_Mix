@@ -1,0 +1,163 @@
+{
+  "atlasMatchesGameplayAndInspector": true,
+  "mirrored": true,
+  "noClipping": true,
+  "sharedStartupRecoveryPosesMatch": true,
+  "cellSize2x": {
+    "width": 448,
+    "height": 432,
+    "footPivotX": 192,
+    "footPivotY": 400
+  },
+  "a2L": {
+    "timing": {
+      "startup": 4,
+      "active": 4,
+      "recovery": 8,
+      "totalTicks": 16,
+      "frameDurations": [
+        2,
+        2,
+        4,
+        4,
+        4
+      ]
+    },
+    "hitLevel": "mid",
+    "hitbox": {
+      "x": 22,
+      "y": -128,
+      "w": 63,
+      "h": 32
+    },
+    "damage": 44,
+    "bounds": [
+      {
+        "frame": 0,
+        "left": 111,
+        "top": 68,
+        "right": 280,
+        "bottom": 406,
+        "rearFoot": 136,
+        "frontFoot": 168,
+        "footMid": 152
+      },
+      {
+        "frame": 1,
+        "left": 87,
+        "top": 50,
+        "right": 264,
+        "bottom": 405,
+        "rearFoot": 131,
+        "frontFoot": 169,
+        "footMid": 150
+      },
+      {
+        "frame": 2,
+        "left": 35,
+        "top": 38,
+        "right": 355,
+        "bottom": 405,
+        "rearFoot": 120,
+        "frontFoot": 182,
+        "footMid": 151
+      },
+      {
+        "frame": 3,
+        "left": 87,
+        "top": 50,
+        "right": 264,
+        "bottom": 405,
+        "rearFoot": 131,
+        "frontFoot": 169,
+        "footMid": 150
+      },
+      {
+        "frame": 4,
+        "left": 111,
+        "top": 68,
+        "right": 280,
+        "bottom": 406,
+        "rearFoot": 136,
+        "frontFoot": 168,
+        "footMid": 152
+      }
+    ]
+  },
+  "a2M": {
+    "timing": {
+      "startup": 7,
+      "active": 4,
+      "recovery": 13,
+      "totalTicks": 24,
+      "frameDurations": [
+        4,
+        3,
+        4,
+        7,
+        6
+      ]
+    },
+    "hitLevel": "mid",
+    "hitbox": {
+      "x": 20,
+      "y": -180,
+      "w": 60,
+      "h": 84
+    },
+    "damage": 75,
+    "bounds": [
+      {
+        "frame": 0,
+        "left": 111,
+        "top": 68,
+        "right": 280,
+        "bottom": 406,
+        "rearFoot": 136,
+        "frontFoot": 168,
+        "footMid": 152
+      },
+      {
+        "frame": 1,
+        "left": 87,
+        "top": 50,
+        "right": 264,
+        "bottom": 405,
+        "rearFoot": 131,
+        "frontFoot": 169,
+        "footMid": 150
+      },
+      {
+        "frame": 2,
+        "left": 60,
+        "top": 46,
+        "right": 345,
+        "bottom": 405,
+        "rearFoot": 123,
+        "frontFoot": 180,
+        "footMid": 151.5
+      },
+      {
+        "frame": 3,
+        "left": 87,
+        "top": 50,
+        "right": 264,
+        "bottom": 405,
+        "rearFoot": 131,
+        "frontFoot": 169,
+        "footMid": 150
+      },
+      {
+        "frame": 4,
+        "left": 111,
+        "top": 68,
+        "right": 280,
+        "bottom": 406,
+        "rearFoot": 136,
+        "frontFoot": 168,
+        "footMid": 152
+      }
+    ]
+  },
+  "hitVerifiedBothDirectionsMidAndTipOnFrame2": true
+}

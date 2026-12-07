@@ -1,0 +1,76 @@
+{
+  "atlasMatchesGameplayAndInspector": true,
+  "mirrored": true,
+  "noClipping": true,
+  "plantedFootLockedAcrossAllFrames": true,
+  "cellSize2x": {
+    "width": 448,
+    "height": 432,
+    "footPivotX": 192,
+    "footPivotY": 400
+  },
+  "timing": {
+    "startup": 11,
+    "active": 5,
+    "recovery": 20,
+    "totalTicks": 36,
+    "frameDurations": [
+      11,
+      5,
+      10,
+      10
+    ]
+  },
+  "hitLevel": "mid",
+  "knockdown": false,
+  "hitbox": {
+    "x": 20,
+    "y": -189,
+    "w": 74,
+    "h": 80
+  },
+  "damage": 108,
+  "hitVerifiedBothDirectionsMidAndTipOnFrame1": true,
+  "bounds": [
+    {
+      "frame": 0,
+      "left": 58,
+      "top": 64,
+      "right": 237,
+      "bottom": 406,
+      "rearFoot": 154,
+      "frontFoot": 212,
+      "footMid": 183
+    },
+    {
+      "frame": 1,
+      "left": 50,
+      "top": 33,
+      "right": 371,
+      "bottom": 405,
+      "rearFoot": 165,
+      "frontFoot": 203,
+      "footMid": 184
+    },
+    {
+      "frame": 2,
+      "left": 46,
+      "top": 85,
+      "right": 282,
+      "bottom": 406,
+      "rearFoot": 157,
+      "frontFoot": 211,
+      "footMid": 184
+    },
+    {
+      "frame": 3,
+      "left": 114,
+      "top": 94,
+      "right": 243,
+      "bottom": 406,
+      "rearFoot": 159,
+      "frontFoot": 208,
+      "footMid": 183.5
+    }
+  ]
+}

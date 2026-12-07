@@ -433,6 +433,7 @@ export function buildPose(charId: CharacterId, animId: AnimationId, f: number, c
       };
     }
 
+    case 'forwardAttack2M':
     case 'attack2M': {
       const ext = f === 0 ? -0.14 : f === 1 ? 0.64 : f === 2 ? 1 : f === 3 ? 0.72 : 0.14;
       const kLean = posture?.kickLeanMul ?? 1;
@@ -460,6 +461,7 @@ export function buildPose(charId: CharacterId, animId: AnimationId, f: number, c
       };
     }
 
+    case 'forwardAttack2H':
     case 'attack2H': {
       const ext = f <= 1 ? -0.24 : f === 2 ? 0.96 : f === 3 ? 1.0 : f === 4 ? 0.56 : 0.1;
       const kLean = posture?.kickLeanMul ?? 1;

@@ -70,7 +70,9 @@ export const SPRITE_ANIMATIONS = {
   forwardAttack1H: anim('forwardAttack1H', 3, 4, false),
   attack2L: anim('attack2L', 4, 3, false),
   attack2M: anim('attack2M', 5, 4, false),
+  forwardAttack2M: anim('forwardAttack2M', 5, 4, false),
   attack2H: anim('attack2H', 6, 5, false),
+  forwardAttack2H: anim('forwardAttack2H', 6, 4, false),
   crouchAttack1: anim('crouchAttack1', 4, 3, false),
   crouchAttack2: anim('crouchAttack2', 5, 4, false),
   airAttack1: anim('airAttack1', 4, 4, false),
@@ -125,6 +127,8 @@ const soyStances: Partial<Record<AnimationId, SpriteAnimationMeta>> = {
   walkForward: { ...SPRITE_ANIMATIONS.walkForward, frameCount: 5 },
 };
 
+const lorenaKickCell = { frameCount: 5, frameWidth: 224, frameHeight: 216, footPivotY: 200 };
+
 const lorenaStances: Partial<Record<AnimationId, SpriteAnimationMeta>> = {
   idle: { ...SPRITE_ANIMATIONS.idle, frameCount: 4 },
   walkForward: { ...SPRITE_ANIMATIONS.walkForward, frameCount: 8, frameDuration: 4 },
@@ -141,6 +145,11 @@ const lorenaStances: Partial<Record<AnimationId, SpriteAnimationMeta>> = {
   attack1M: { ...SPRITE_ANIMATIONS.attack1M, frameCount: 3, frameWidth: 224 },
   attack1H: { ...SPRITE_ANIMATIONS.attack1H, frameCount: 3, frameWidth: 224 },
   forwardAttack1H: { ...SPRITE_ANIMATIONS.forwardAttack1H, frameCount: 3 },
+  attack2L: { ...SPRITE_ANIMATIONS.attack2L, ...lorenaKickCell },
+  attack2M: { ...SPRITE_ANIMATIONS.attack2M, ...lorenaKickCell },
+  forwardAttack2M: { ...SPRITE_ANIMATIONS.forwardAttack2M, ...lorenaKickCell, frameCount: 5 },
+  attack2H: { ...SPRITE_ANIMATIONS.attack2H, ...lorenaKickCell, frameCount: 4 },
+  forwardAttack2H: { ...SPRITE_ANIMATIONS.forwardAttack2H, ...lorenaKickCell, frameCount: 6 },
   blockStand: { ...SPRITE_ANIMATIONS.blockStand, frameCount: 1 },
   blockCrouch: { ...SPRITE_ANIMATIONS.blockCrouch, frameCount: 1 },
 };

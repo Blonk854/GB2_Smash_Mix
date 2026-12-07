@@ -38,6 +38,11 @@ export async function loadLorenaSheets(): Promise<void> {
     loadLorenaSheet('medium-punch.png', ['attack1M']),
     loadLorenaSheet('heavy-punch.png', ['attack1H']),
     loadLorenaSheet('forward-heavy-punch.png', ['forwardAttack1H']),
+    loadLorenaSheet('light-kick.png', ['attack2L']),
+    loadLorenaSheet('medium-kick.png', ['attack2M']),
+    loadLorenaSheet('forward-medium-kick.png', ['forwardAttack2M']),
+    loadLorenaSheet('heavy-kick.png', ['attack2H']),
+    loadLorenaSheet('forward-heavy-kick.png', ['forwardAttack2H']),
     loadLorenaSheet('block-stand.png', ['blockStand']),
     loadLorenaSheet('block-crouch.png', ['blockCrouch']),
   ]);

@@ -656,6 +656,20 @@ export const CHARACTERS: Record<CharacterId, CharacterConfig> = {
         a1H: {
           hitbox: { x: 28, y: -128, w: 68, h: 30 },
         },
+        a2L: {
+          hitLevel: 'mid',
+          hitbox: { x: 22, y: -128, w: 63, h: 32 },
+        },
+        a2M: {
+          hitbox: { x: 20, y: -180, w: 60, h: 84 },
+        },
+        a2H: {
+          name: 'Spinning Back Kick',
+          hitLevel: 'mid',
+          knockdown: false,
+          knockbackY: 0,
+          hitbox: { x: 20, y: -189, w: 74, h: 80 },
+        },
         airA2: {
           name: 'Eagle Dive Kick',
           startup: 5,

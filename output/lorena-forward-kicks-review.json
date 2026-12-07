@@ -1,0 +1,134 @@
+{
+  "atlasMatchesGameplayAndInspector": true,
+  "mirrored": true,
+  "noClipping": true,
+  "sharedFlipPosesMatch": true,
+  "cellSize2x": {
+    "width": 448,
+    "height": 432,
+    "footPivotX": 192,
+    "footPivotY": 400
+  },
+  "forwardAttack2M": {
+    "timing": {
+      "startup": 12,
+      "active": 6,
+      "recovery": 12,
+      "frameDurations": [
+        4,
+        4,
+        4,
+        6,
+        12
+      ]
+    },
+    "hitbox": {
+      "x": 18,
+      "y": -165,
+      "w": 66,
+      "h": 98
+    },
+    "bounds": [
+      {
+        "frame": 0,
+        "left": 111,
+        "top": 68,
+        "right": 280,
+        "bottom": 406
+      },
+      {
+        "frame": 1,
+        "left": 90,
+        "top": 59,
+        "right": 327,
+        "bottom": 406
+      },
+      {
+        "frame": 2,
+        "left": 141,
+        "top": 6,
+        "right": 258,
+        "bottom": 394
+      },
+      {
+        "frame": 3,
+        "left": 84,
+        "top": 34,
+        "right": 355,
+        "bottom": 367
+      },
+      {
+        "frame": 4,
+        "left": 83,
+        "top": 32,
+        "right": 339,
+        "bottom": 353
+      }
+    ]
+  },
+  "forwardAttack2H": {
+    "timing": {
+      "startup": 13,
+      "active": 6,
+      "recovery": 16,
+      "frameDurations": [
+        4,
+        3,
+        3,
+        3,
+        6,
+        16
+      ]
+    },
+    "hitbox": {
+      "x": 10,
+      "y": -192,
+      "w": 96,
+      "h": 108
+    },
+    "bounds": [
+      {
+        "frame": 0,
+        "left": 136,
+        "top": 10,
+        "right": 246,
+        "bottom": 405
+      },
+      {
+        "frame": 1,
+        "left": 83,
+        "top": 32,
+        "right": 339,
+        "bottom": 353
+      },
+      {
+        "frame": 2,
+        "left": 84,
+        "top": 34,
+        "right": 355,
+        "bottom": 367
+      },
+      {
+        "frame": 3,
+        "left": 141,
+        "top": 6,
+        "right": 258,
+        "bottom": 394
+      },
+      {
+        "frame": 4,
+        "left": 50,
+        "top": 32,
+        "right": 398,
+        "bottom": 404
+      },
+      {
+        "frame": 5,
+        "left": 96,
+        "top": 79,
+        "right": 327,
+        "bottom": 382
+      }
+    ]
+  }
+}
