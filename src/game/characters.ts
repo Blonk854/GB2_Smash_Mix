@@ -670,6 +670,9 @@ export const CHARACTERS: Record<CharacterId, CharacterConfig> = {
           knockbackY: 0,
           hitbox: { x: 20, y: -189, w: 74, h: 80 },
         },
+        crouchA1: {
+          hitbox: { x: 24, y: -90, w: 48, h: 26 },
+        },
         airA2: {
           name: 'Eagle Dive Kick',
           startup: 5,

@@ -64,6 +64,26 @@ export function resolveNormalMove(
   if (airborne) {
     return button.startsWith('a1') ? cfg.moves.airA1 : cfg.moves.airA2;
   }
+  if (cfg.id === 'lorena' && crouching && button === 'a2L') {
+    return {
+      ...cfg.moves.a2L,
+      name: 'Crouch Light Kick',
+      anim: 'crouchAttack2L',
+      startup: 4,
+      active: 4,
+      recovery: 8,
+      damage: 42,
+      hitstun: 14,
+      blockstun: 11,
+      hitstop: 4,
+      knockbackX: 4.5,
+      knockbackY: 0,
+      knockdown: false,
+      hitLevel: 'low',
+      cancelable: true,
+      hitbox: { x: 24, y: -32, w: 50, h: 32 },
+    };
+  }
   if (crouching) {
     return button.startsWith('a1') ? cfg.moves.crouchA1 : cfg.moves.crouchA2;
   }
