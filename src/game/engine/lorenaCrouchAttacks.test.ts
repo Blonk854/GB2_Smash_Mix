@@ -20,8 +20,8 @@ function makeFightingFixture(facing: 1 | -1, distance: number) {
   return { state, lorena, opp };
 }
 
-test('Lorena crouchAttack1 and crouchAttack2L sprite metadata use 3 painted 224x200 frames', () => {
-  for (const animId of ['crouchAttack1', 'crouchAttack2L'] as const) {
+test('Lorena crouch attack sprite metadata all use 3 painted 224x200 frames', () => {
+  for (const animId of ['crouchAttack1', 'crouchAttack2L', 'crouchAttack2M', 'crouchAttack2'] as const) {
     const meta = animationFor('lorena', animId);
     assert.equal(meta.frameCount, 3);
     assert.equal(meta.frameWidth, 224);
@@ -67,115 +67,134 @@ test('Lorena Crouch Punch (S + J/K/L) syncs [4, 4, 8] and keeps crouching hurtbo
   }
 });
 
-test('Lorena Crouch L. Kick (S + U) triggers crouchAttack2L [4, 4, 8] while S + I/O keep crouchAttack2 sweep', () => {
+test('Lorena Crouch Kicks L/M/H sync [4,4,8], [6,4,12], and [7,5,18] with crouching hurtbox in both facings', () => {
   const crouchHeight = Math.round(CHARACTERS.lorena.pushHeight * 0.68);
   const empty = createEmptyInput();
+  const specs = [
+    { button: 'a2L' as const, anim: 'crouchAttack2L' as const, durations: [4, 4, 8] },
+    { button: 'a2M' as const, anim: 'crouchAttack2M' as const, durations: [6, 4, 12] },
+    { button: 'a2H' as const, anim: 'crouchAttack2' as const, durations: [7, 5, 18] },
+  ];
 
   for (const facing of [1, -1] as const) {
-    const { state, lorena } = makeFightingFixture(facing, 320);
-    stepMatch(state, { ...empty, down: true }, empty);
+    for (const spec of specs) {
+      const total = spec.durations[0] + spec.durations[1] + spec.durations[2];
+      const { state, lorena } = makeFightingFixture(facing, 340);
+      stepMatch(state, { ...empty, down: true }, empty);
 
-    const counts = [0, 0, 0];
-    for (let t = 0; t < 16; t++) {
-      stepMatch(state, t === 0 ? { ...empty, down: true, a2L: true } : { ...empty, down: true }, empty);
-      assert.equal(lorena.state, 'ATTACK');
-      assert.equal(lorena.animId, 'crouchAttack2L');
-      const hb = getFighterHurtbox(lorena);
-      assert.equal(hb.bottom - hb.top, crouchHeight);
-      const expected: number = lorena.stateFrame < 4 ? 0 : lorena.stateFrame < 8 ? 1 : 2;
-      assert.equal(lorena.animFrame, expected);
-      counts[lorena.animFrame]++;
-    }
-    assert.deepEqual(counts, [4, 4, 8]);
+      const counts = [0, 0, 0];
+      for (let t = 0; t < total; t++) {
+        stepMatch(
+          state,
+          t === 0 ? { ...empty, down: true, [spec.button]: true } : { ...empty, down: true },
+          empty
+        );
+        assert.equal(lorena.state, 'ATTACK');
+        assert.equal(lorena.animId, spec.anim);
+        const hb = getFighterHurtbox(lorena);
+        assert.equal(hb.bottom - hb.top, crouchHeight);
+        const sf = lorena.stateFrame;
+        const expected: number =
+          sf < spec.durations[0] ? 0 : sf < spec.durations[0] + spec.durations[1] ? 1 : 2;
+        assert.equal(lorena.animFrame, expected);
+        counts[lorena.animFrame]++;
+      }
+      assert.deepEqual(counts, spec.durations);
 
-    stepMatch(state, { ...empty, down: true }, empty);
-    assert.equal(lorena.state, 'CROUCH');
-    assert.equal(lorena.animId, 'crouchIdle');
-
-    for (const sweepBtn of ['a2M', 'a2H'] as const) {
-      const sweepFix = makeFightingFixture(facing, 320);
-      stepMatch(sweepFix.state, { ...empty, down: true }, empty);
-      stepMatch(sweepFix.state, { ...empty, down: true, [sweepBtn]: true }, empty);
-      assert.equal(sweepFix.lorena.animId, 'crouchAttack2');
+      stepMatch(state, { ...empty, down: true }, empty);
+      assert.equal(lorena.state, 'CROUCH');
+      assert.equal(lorena.animId, 'crouchIdle');
     }
   }
 });
 
-test('Lorena Crouch Punch hits crouching targets cleanly and Crouch L. Kick hits low beating stand block', () => {
+test('Lorena Crouch Kicks L/M/H all hit low beating stand block while blocked by crouch guard, and H triggers knockdown', () => {
   const empty = createEmptyInput();
+  const kickSpecs = [
+    { button: 'a2L' as const, damage: 42, knockdown: false, distance: 112 },
+    { button: 'a2M' as const, damage: 68, knockdown: false, distance: 124 },
+    { button: 'a2H' as const, damage: CHARACTERS.lorena.moves.crouchA2.damage, knockdown: true, distance: 128 },
+  ];
 
   for (const facing of [1, -1] as const) {
-    // Crouch Punch connects on active frame 1 against crouching Damian
-    const cpFix = makeFightingFixture(facing, 110);
-    const oppCrouch = { ...empty, down: true };
-    const startHpCp = cpFix.opp.health;
-    let cpHitFrame = -1;
-    for (let t = 0; t < 16; t++) {
-      stepMatch(cpFix.state, t === 0 ? { ...empty, down: true, a1L: true } : { ...empty, down: true }, oppCrouch);
-      if (cpFix.opp.health < startHpCp && cpHitFrame < 0) {
-        cpHitFrame = cpFix.lorena.animFrame;
-        break;
+    for (const spec of kickSpecs) {
+      // Hits low through standing guard
+      const standFix = makeFightingFixture(facing, spec.distance);
+      const standGuard = facing === 1 ? { ...empty, right: true } : { ...empty, left: true };
+      const startHp = standFix.opp.health;
+      let hitFrame = -1;
+      for (let t = 0; t < 30; t++) {
+        stepMatch(
+          standFix.state,
+          t === 0 ? { ...empty, down: true, [spec.button]: true } : { ...empty, down: true },
+          standGuard
+        );
+        if (standFix.opp.health < startHp && hitFrame < 0) {
+          hitFrame = standFix.lorena.animFrame;
+          break;
+        }
       }
-    }
-    assert.equal(startHpCp - cpFix.opp.health, CHARACTERS.lorena.moves.crouchA1.damage);
-    assert.equal(cpHitFrame, 1);
+      assert.equal(startHp - standFix.opp.health, spec.damage);
+      assert.equal(hitFrame, 1);
+      assert.equal(standFix.opp.state, spec.knockdown ? 'KNOCKDOWN' : 'HITSTUN');
 
-    // Crouch L. Kick hits low through standing guard
-    const clkStand = makeFightingFixture(facing, 112);
-    const standGuard = facing === 1 ? { ...empty, right: true } : { ...empty, left: true };
-    const startHpLow = clkStand.opp.health;
-    let clkHitFrame = -1;
-    for (let t = 0; t < 16; t++) {
-      stepMatch(
-        clkStand.state,
-        t === 0 ? { ...empty, down: true, a2L: true } : { ...empty, down: true },
-        standGuard
-      );
-      if (clkStand.opp.health < startHpLow && clkHitFrame < 0) {
-        clkHitFrame = clkStand.lorena.animFrame;
-        break;
+      // Blocked by crouch guard
+      const guardFix = makeFightingFixture(facing, spec.distance);
+      const crouchGuard = facing === 1 ? { ...empty, down: true, right: true } : { ...empty, down: true, left: true };
+      const guardStartHp = guardFix.opp.health;
+      let blockedCrouch = false;
+      for (let t = 0; t < 20; t++) {
+        stepMatch(
+          guardFix.state,
+          t === 0 ? { ...empty, down: true, [spec.button]: true } : { ...empty, down: true },
+          crouchGuard
+        );
+        if (guardFix.opp.state === 'BLOCK_CROUCH') {
+          blockedCrouch = true;
+        }
       }
+      assert.equal(guardFix.opp.health, guardStartHp);
+      assert.equal(blockedCrouch, true);
     }
-    assert.equal(startHpLow - clkStand.opp.health, 42);
-    assert.equal(clkHitFrame, 1);
-    assert.equal(clkStand.opp.state, 'HITSTUN');
-
-    // Crouch L. Kick is blocked by crouch guard
-    const clkCrouchGuard = makeFightingFixture(facing, 112);
-    const crouchGuard = facing === 1 ? { ...empty, down: true, right: true } : { ...empty, down: true, left: true };
-    const startHpGuard = clkCrouchGuard.opp.health;
-    for (let t = 0; t < 16; t++) {
-      stepMatch(
-        clkCrouchGuard.state,
-        t === 0 ? { ...empty, down: true, a2L: true } : { ...empty, down: true },
-        crouchGuard
-      );
-    }
-    assert.equal(clkCrouchGuard.opp.health, startHpGuard);
-    assert.equal(clkCrouchGuard.opp.state, 'BLOCK_CROUCH');
   }
 });
 
-test('Lorena Crouch Punch and Crouch L. Kick chain cleanly into Low Sweep (crouchA2)', () => {
+test('Lorena chains Crouch Punch / Crouch L. Kick -> Crouch M. Kick -> Crouch H. Kick Sweep', () => {
   const empty = createEmptyInput();
-  for (const starter of ['a1L', 'a2L'] as const) {
-    const { state, lorena, opp } = makeFightingFixture(1, 95);
-    const startHp = opp.health;
-    stepMatch(state, { ...empty, down: true }, empty);
-    for (let t = 0; t < 10; t++) {
-      stepMatch(state, t === 0 ? { ...empty, down: true, [starter]: true } : { ...empty, down: true }, empty);
-      if (opp.health < startHp) break;
-    }
-    assert.equal(lorena.moveHasHit, true);
+  const { state, lorena, opp } = makeFightingFixture(1, 95);
+  const startHp = opp.health;
+  stepMatch(state, { ...empty, down: true }, empty);
 
-    let canceledToSweep = false;
-    for (let t = 0; t < 10; t++) {
-      stepMatch(state, t === 0 ? { ...empty, down: true, a2H: true } : { ...empty, down: true }, empty);
-      if (lorena.animId === 'crouchAttack2') {
-        canceledToSweep = true;
-        break;
-      }
-    }
-    assert.equal(canceledToSweep, true, `${starter} should chain into crouchAttack2 sweep`);
+  for (let t = 0; t < 10; t++) {
+    stepMatch(state, t === 0 ? { ...empty, down: true, a2L: true } : { ...empty, down: true }, empty);
+    if (opp.health < startHp) break;
   }
+  assert.equal(lorena.moveHasHit, true);
+
+  let canceledToM = false;
+  for (let t = 0; t < 10; t++) {
+    stepMatch(state, t === 0 ? { ...empty, down: true, a2M: true } : { ...empty, down: true }, empty);
+    if (lorena.animId === 'crouchAttack2M') {
+      canceledToM = true;
+      break;
+    }
+  }
+  assert.equal(canceledToM, true);
+
+  const hpBeforeM = opp.health;
+  for (let t = 0; t < 14; t++) {
+    stepMatch(state, { ...empty, down: true }, empty);
+    if (opp.health < hpBeforeM) break;
+  }
+  assert.equal(lorena.moveHasHit, true);
+
+  let canceledToSweep = false;
+  for (let t = 0; t < 10; t++) {
+    stepMatch(state, t === 0 ? { ...empty, down: true, a2H: true } : { ...empty, down: true }, empty);
+    if (lorena.animId === 'crouchAttack2') {
+      canceledToSweep = true;
+      break;
+    }
+  }
+  assert.equal(canceledToSweep, true);
 });

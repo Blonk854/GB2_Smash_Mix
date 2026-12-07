@@ -1,0 +1,94 @@
+{
+  "atlasMatchesGameplayAndInspector": true,
+  "mirrored": true,
+  "noClipping": true,
+  "symmetricHeavySweepMatches": true,
+  "cellSize2x": {
+    "width": 448,
+    "height": 400,
+    "footPivotX": 192,
+    "footPivotY": 368
+  },
+  "crouchAttack2M": {
+    "timing": {
+      "startup": 6,
+      "active": 4,
+      "recovery": 12,
+      "frameDurations": [
+        6,
+        4,
+        12
+      ]
+    },
+    "hitbox": {
+      "x": 24,
+      "y": -34,
+      "w": 60,
+      "h": 35
+    },
+    "bounds": [
+      {
+        "frame": 0,
+        "left": 120,
+        "top": 150,
+        "right": 321,
+        "bottom": 373
+      },
+      {
+        "frame": 1,
+        "left": 114,
+        "top": 158,
+        "right": 350,
+        "bottom": 373
+      },
+      {
+        "frame": 2,
+        "left": 118,
+        "top": 154,
+        "right": 343,
+        "bottom": 374
+      }
+    ]
+  },
+  "crouchAttack2": {
+    "timing": {
+      "startup": 7,
+      "active": 5,
+      "recovery": 18,
+      "frameDurations": [
+        7,
+        5,
+        18
+      ]
+    },
+    "hitbox": {
+      "x": 26,
+      "y": -76,
+      "w": 64,
+      "h": 46
+    },
+    "bounds": [
+      {
+        "frame": 0,
+        "left": 131,
+        "top": 146,
+        "right": 281,
+        "bottom": 374
+      },
+      {
+        "frame": 1,
+        "left": 126,
+        "top": 178,
+        "right": 365,
+        "bottom": 373
+      },
+      {
+        "frame": 2,
+        "left": 131,
+        "top": 146,
+        "right": 281,
+        "bottom": 374
+      }
+    ]
+  }
+}

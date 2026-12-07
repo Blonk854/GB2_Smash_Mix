@@ -515,6 +515,7 @@ export function buildPose(charId: CharacterId, animId: AnimationId, f: number, c
     }
 
     case 'crouchAttack2L':
+    case 'crouchAttack2M':
     case 'crouchAttack2': {
       const ext = f === 1 ? 0.72 : f === 2 ? 1.0 : f === 3 ? 0.7 : 0.15;
       return {

@@ -84,6 +84,26 @@ export function resolveNormalMove(
       hitbox: { x: 24, y: -32, w: 50, h: 32 },
     };
   }
+  if (cfg.id === 'lorena' && crouching && button === 'a2M') {
+    return {
+      ...cfg.moves.a2M,
+      name: 'Crouch Medium Kick',
+      anim: 'crouchAttack2M',
+      startup: 6,
+      active: 4,
+      recovery: 12,
+      damage: 68,
+      hitstun: 18,
+      blockstun: 13,
+      hitstop: 6,
+      knockbackX: 7.5,
+      knockbackY: 0,
+      knockdown: false,
+      hitLevel: 'low',
+      cancelable: true,
+      hitbox: { x: 24, y: -34, w: 60, h: 35 },
+    };
+  }
   if (crouching) {
     return button.startsWith('a1') ? cfg.moves.crouchA1 : cfg.moves.crouchA2;
   }

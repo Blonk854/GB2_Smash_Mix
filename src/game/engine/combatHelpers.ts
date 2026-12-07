@@ -115,7 +115,9 @@ export function advanceAnimation(f: FighterRuntime): boolean {
       f.animId === 'attack1H' ||
       f.animId === 'forwardAttack1H' ||
       f.animId === 'crouchAttack1' ||
-      f.animId === 'crouchAttack2L'
+      f.animId === 'crouchAttack2L' ||
+      f.animId === 'crouchAttack2M' ||
+      f.animId === 'crouchAttack2'
     ) {
       f.animFrame = activeFrame < 0 ? 0 : activeFrame < m.active ? 1 : 2;
       return true;
@@ -185,7 +187,7 @@ export function getFighterHurtbox(
     f.state === 'CROUCH_DOWN' ||
     f.state === 'BLOCK_CROUCH' ||
     (f.state === 'ATTACK' && (f.currentMove?.id === 'crouchA1' || f.currentMove?.id === 'crouchA2' ||
-      f.animId === 'crouchAttack2L' ||
+      f.animId === 'crouchAttack2L' || f.animId === 'crouchAttack2M' ||
       f.animId === 'ryu_crouch_a1L' || f.animId === 'ryu_crouch_a1M' ||
       f.animId === 'ryu_crouch_a2L' || f.animId === 'ryu_crouch_a2M' || f.animId === 'ryu_crouch_a2H' ||
       uppercutFrame === 0 || uppercutFrame === 3));
