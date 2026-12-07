@@ -141,6 +141,8 @@ const lorenaStances: Partial<Record<AnimationId, SpriteAnimationMeta>> = {
   attack1M: { ...SPRITE_ANIMATIONS.attack1M, frameCount: 3, frameWidth: 224 },
   attack1H: { ...SPRITE_ANIMATIONS.attack1H, frameCount: 3, frameWidth: 224 },
   forwardAttack1H: { ...SPRITE_ANIMATIONS.forwardAttack1H, frameCount: 3 },
+  blockStand: { ...SPRITE_ANIMATIONS.blockStand, frameCount: 1 },
+  blockCrouch: { ...SPRITE_ANIMATIONS.blockCrouch, frameCount: 1 },
 };
 
 export function animationFor(character: CharacterId, id: AnimationId): SpriteAnimationMeta {
