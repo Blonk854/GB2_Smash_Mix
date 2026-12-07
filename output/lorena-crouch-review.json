@@ -1,0 +1,30 @@
+{
+  "atlasMatchesGameplayAndInspector": true,
+  "mirrored": true,
+  "noClipping": true,
+  "downBounds": [
+    {
+      "frame": 0,
+      "left": 107,
+      "top": 125,
+      "right": 276,
+      "bottom": 373
+    },
+    {
+      "frame": 1,
+      "left": 105,
+      "top": 148,
+      "right": 279,
+      "bottom": 373
+    }
+  ],
+  "crouchBounds": [
+    {
+      "frame": 0,
+      "left": 105,
+      "top": 148,
+      "right": 279,
+      "bottom": 373
+    }
+  ]
+}
