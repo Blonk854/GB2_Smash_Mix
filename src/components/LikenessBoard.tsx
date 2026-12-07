@@ -4,8 +4,6 @@ import { renderCharacterInspectorFrame } from '../game/sprites/characterArtist';
 import {
   ALL_ANIMATION_IDS,
   animationFor,
-  SPRITE_FRAME_H,
-  SPRITE_FRAME_W,
 } from '../game/sprites/spriteMetadata';
 import { spriteRegistry } from '../game/sprites/spriteRegistry';
 import { AnimationId, CharacterId } from '../game/types';
@@ -168,8 +166,8 @@ export function LikenessBoard({ onBackToGame }: { onBackToGame?: () => void }) {
   );
 
   const char = CHARACTERS[selectedChar];
-  const displayWidth = SPRITE_FRAME_W * zoom;
-  const displayHeight = SPRITE_FRAME_H * zoom;
+  const displayWidth = meta.frameWidth * zoom;
+  const displayHeight = meta.frameHeight * zoom;
 
   return (
     <div className="min-h-screen w-full bg-[#0B0D12] text-slate-100 px-4 py-4">

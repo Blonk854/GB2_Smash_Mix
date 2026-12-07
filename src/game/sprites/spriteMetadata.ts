@@ -134,6 +134,7 @@ const lorenaStances: Partial<Record<AnimationId, SpriteAnimationMeta>> = {
   forwardJump: { ...SPRITE_ANIMATIONS.forwardJump, frameCount: 7, frameDuration: 6 },
   jumpLand: { ...SPRITE_ANIMATIONS.jumpLand, frameCount: 1 },
   attack1L: { ...SPRITE_ANIMATIONS.attack1L, frameCount: 3 },
+  attack1M: { ...SPRITE_ANIMATIONS.attack1M, frameCount: 3, frameWidth: 224 },
 };
 
 export function animationFor(character: CharacterId, id: AnimationId): SpriteAnimationMeta {

@@ -73,7 +73,12 @@ export function advanceAnimation(f: FighterRuntime): boolean {
       : Math.min(meta.frameCount - 2, 1 + Math.floor(activeFrame / Math.max(1, m.active / (meta.frameCount - 2))));
     return true;
   }
-  if (f.charId === 'lorena' && f.state === 'ATTACK' && f.currentMove && f.animId === 'attack1L') {
+  if (
+    f.charId === 'lorena' &&
+    f.state === 'ATTACK' &&
+    f.currentMove &&
+    (f.animId === 'attack1L' || f.animId === 'attack1M')
+  ) {
     const m = f.currentMove;
     const activeFrame = f.stateFrame - m.startup;
     f.animFrame = activeFrame < 0 ? 0 : activeFrame < m.active ? 1 : 2;

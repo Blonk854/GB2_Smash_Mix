@@ -650,6 +650,9 @@ export const CHARACTERS: Record<CharacterId, CharacterConfig> = {
     ],
     moves: makeMoves(
       {
+        a1M: {
+          hitbox: { x: 28, y: -116, w: 82, h: 32 },
+        },
         airA2: {
           name: 'Eagle Dive Kick',
           startup: 5,
