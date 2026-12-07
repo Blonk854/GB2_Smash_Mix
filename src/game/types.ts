@@ -27,6 +27,7 @@ export type AnimationId =
   | 'jumpLand'
   | 'wallJump'
   | 'attack1L'
+  | 'forwardAttack1L'
   | 'attack1M'
   | 'attack1H'
   | 'attack2L'

@@ -64,6 +64,7 @@ export const SPRITE_ANIMATIONS = {
   jumpLand: anim('jumpLand', 2, 3, false),
   wallJump: anim('wallJump', 3, 4, false),
   attack1L: anim('attack1L', 4, 3, false),
+  forwardAttack1L: anim('forwardAttack1L', 3, 3, false),
   attack1M: anim('attack1M', 5, 4, false),
   attack1H: anim('attack1H', 6, 4, false),
   attack2L: anim('attack2L', 4, 3, false),
@@ -134,6 +135,7 @@ const lorenaStances: Partial<Record<AnimationId, SpriteAnimationMeta>> = {
   forwardJump: { ...SPRITE_ANIMATIONS.forwardJump, frameCount: 7, frameDuration: 6 },
   jumpLand: { ...SPRITE_ANIMATIONS.jumpLand, frameCount: 1 },
   attack1L: { ...SPRITE_ANIMATIONS.attack1L, frameCount: 3 },
+  forwardAttack1L: { ...SPRITE_ANIMATIONS.forwardAttack1L, frameCount: 3 },
   attack1M: { ...SPRITE_ANIMATIONS.attack1M, frameCount: 3, frameWidth: 224 },
 };
 

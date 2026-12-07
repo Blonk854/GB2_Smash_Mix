@@ -271,6 +271,21 @@ export function consumeBufferedNormal(
       return soyNormal(cfg, norm.button, 'close');
     }
   }
+  if (
+    f.charId === 'lorena' &&
+    !airborne &&
+    !crouching &&
+    norm.button === 'a1L' &&
+    toRelativeNumpad(input, f.facing) === 6
+  ) {
+    return {
+      ...cfg.moves.a1L,
+      name: 'Forward Elbow',
+      anim: 'forwardAttack1L',
+      hitLevel: 'mid',
+      hitbox: { x: 14, y: -138, w: 42, h: 36 },
+    };
+  }
   return resolveNormalMove(cfg, norm.button, crouching, airborne);
 }
 

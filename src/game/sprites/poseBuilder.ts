@@ -307,6 +307,7 @@ export function buildPose(charId: CharacterId, animId: AnimationId, f: number, c
       };
     }
 
+    case 'forwardAttack1L':
     case 'attack1L': {
       const ext = f === 1 ? 1 : f === 2 ? 0.85 : f === 0 ? -0.22 : 0.2;
       const pLean = posture?.punchLeanMul ?? 1;

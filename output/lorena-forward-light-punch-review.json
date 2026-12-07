@@ -1,0 +1,56 @@
+{
+  "atlasMatchesGameplayAndInspector": true,
+  "mirrored": true,
+  "noClipping": true,
+  "frame2EqualsFrame0": true,
+  "rearFootLocked": true,
+  "cellSize2x": {
+    "width": 384,
+    "height": 400,
+    "footPivotX": 192,
+    "footPivotY": 368
+  },
+  "timing": {
+    "startup": 4,
+    "active": 3,
+    "recovery": 7,
+    "totalTicks": 14
+  },
+  "hitbox": {
+    "x": 14,
+    "y": -138,
+    "w": 42,
+    "h": 36
+  },
+  "damage": 38,
+  "hitVerifiedBothDirectionsOnFrame1": true,
+  "bounds": [
+    {
+      "frame": 0,
+      "left": 98,
+      "top": 32,
+      "right": 281,
+      "bottom": 374,
+      "rearFoot": 102,
+      "frontFoot": 281
+    },
+    {
+      "frame": 1,
+      "left": 103,
+      "top": 37,
+      "right": 286,
+      "bottom": 374,
+      "rearFoot": 103,
+      "frontFoot": 284
+    },
+    {
+      "frame": 2,
+      "left": 98,
+      "top": 32,
+      "right": 281,
+      "bottom": 374,
+      "rearFoot": 102,
+      "frontFoot": 281
+    }
+  ]
+}
