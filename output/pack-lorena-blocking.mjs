@@ -2,9 +2,9 @@ import { createCanvas, loadImage } from '@napi-rs/canvas';
 import { mkdir, writeFile } from 'node:fs/promises';
 
 const standSourcePath =
-  process.argv[2] ?? 'src/assets/images/lorena_block_stand_a_1796627518997.jpg';
+  process.argv[2] ?? 'src/assets/images/lorena_block_stand_v2_1796630328368.jpg';
 const crouchLowerSourcePath =
-  process.argv[3] ?? 'src/assets/images/lorena_block_crouch_b_1796627530865.jpg';
+  process.argv[3] ?? 'src/assets/images/lorena_block_crouch_1796630288375.jpg';
 
 /**
  * Flood-fills pure/near-white background from image borders, clears only pure-white
@@ -322,8 +322,8 @@ console.log('Packed blockStand bounds:', { ...packedStandBounds, scale: Number(s
 //    velcro ice-white high-top sneakers) from crouchB — matching Chun-Li SSF2
 //    where standing & crouching block share the identical upper-body guard!
 // -----------------------------------------------------------------------------
-const standSash = traceSashBand(standCut, 515, 610);
-const crouchSash = traceSashBand(crouchLowerCut, 560, 665);
+const standSash = traceSashBand(standCut, 515, 595);
+const crouchSash = traceSashBand(crouchLowerCut, 610, 705);
 console.log('standSash:', {
   xMin: standSash.xMin,
   xMax: standSash.xMax,
@@ -387,10 +387,10 @@ const ud = uImg.data;
 for (let x = 0; x < upperCanvas.width; x++) {
   const clampedX = Math.max(standSash.xMin, Math.min(standSash.xMax, x));
   const topEdge = standSash.topY[clampedX] > 0 ? standSash.topY[clampedX] : Math.round(standSash.topCenter);
-  // Keep 16px tucked behind crouchB's gold sash ONLY inside the sash's own X span; clip skirts immediately outside
-  const insideWaist = x >= standBodice.bL - 10 && x <= standBodice.bR + 10;
-  const cutY = insideWaist ? topEdge + 16 : Math.min(520, topEdge - 4);
-  for (let y = Math.max(500, cutY); y < upperCanvas.height; y++) {
+  // Keep 16px tucked behind crouchB's gold sash inside the bodice width; clip skirts cleanly along topEdge outside
+  const insideWaist = x >= standBodice.bL - 1 && x <= standBodice.bR + 1;
+  const cutY = insideWaist ? topEdge + 16 : Math.max(515, topEdge);
+  for (let y = cutY; y < upperCanvas.height; y++) {
     ud[(y * upperCanvas.width + x) * 4 + 3] = 0;
   }
 }
@@ -409,15 +409,15 @@ const lh = lowerCanvas.height;
 
 // Smoothly walk each column downwards from the top and erase until reaching crouchB's gold sash (with its top dark ink)
 // or below y=595 on the right (where the front charcoal thigh begins cleanly below crouchB's far elbow at y<=545).
-const isSashTopInk = (r, g, b, a) => a > 120 && r < 115 && g < 85 && b < 110;
+const isSashTopInk = (r, g, b, a) => a > 120 && !(r > 135 && r > g + 35 && b > g + 5) && (r + g + b) / 3 < 130;
 const sashTopRaw = new Int32Array(lw).fill(-1);
 for (let x = crouchSash.xMin - 4; x <= crouchSash.xMax + 4; x++) {
-  // Only scan the actual upper sash band (y <= 608) so rear skirt gold trim at y>=620 is never mistaken for the sash!
-  for (let y = 535; y <= 608; y++) {
+  // Scan only the upper sash band (y=600..665) so rear skirt gold trim lower down is never mistaken for the sash
+  for (let y = 600; y <= 665; y++) {
     const i = (y * lw + x) * 4;
     if (isGoldPx(ld[i], ld[i + 1], ld[i + 2], ld[i + 3])) {
       let ty = y;
-      while (ty > 525) {
+      while (ty > 595) {
         const pi = ((ty - 1) * lw + x) * 4;
         if (!isSashTopInk(ld[pi], ld[pi + 1], ld[pi + 2], ld[pi + 3])) break;
         ty--;
@@ -438,12 +438,12 @@ for (let x = 0; x < lw; x++) {
     }
     eraseUntil = Math.floor(sum / cnt);
   } else if (x < crouchSash.xMin) {
-    // Left of sash: rear pink skirt starts around y=590; erase crouchB's upper arm/head/ribbons well above it
-    eraseUntil = 575;
+    // Left of sash: rear pink skirt starts at y>=652; erase crouch's upper arm/head/ribbons cleanly above it
+    eraseUntil = 615;
   } else {
-    // Right of sash: crouchB's front thigh top ink outline starts around y=625..635;
-    // crouchB's crossed far elbow ends by y=550 — cleanly separated by pure transparent gap!
-    eraseUntil = 595;
+    // Right of sash: front charcoal thigh top ink outline starts at y>=637;
+    // crossed upper arms end by y<=582 — cleanly separated by pure transparent gap
+    eraseUntil = 610;
   }
   for (let y = 0; y < Math.min(lh, eraseUntil); y++) {
     ld[(y * lw + x) * 4 + 3] = 0;
@@ -537,8 +537,7 @@ await writeFile('output/lorena_block_crouch_seam.png', seam.toBuffer('image/png'
 
 // Pack Crouching Block (block-crouch.png) — single 384 x 400 cell at 2x
 // Chun-Li crouching block is 59px tall vs crouch[1] 58px -> 59/58 * 226 = 230px.
-// Using 236px matches crouch[0] (226px) + Chun-Li 59/58 ratio & aligns hair-bun span closely to crouchIdle (~67 vs 70px).
-const crouchTargetH = 236;
+const crouchTargetH = 230;
 const crouchScale = crouchTargetH / compBounds.h;
 const crouchSheet = createCanvas(cellW, cellH);
 const csCtx = crouchSheet.getContext('2d');

@@ -1,0 +1,36 @@
+{
+  "atlasMatchesGameplayAndInspector": true,
+  "mirrored": true,
+  "noClipping": true,
+  "cellSize2x": {
+    "width": 384,
+    "height": 400,
+    "footPivotX": 192,
+    "footPivotY": 368
+  },
+  "blockStand": {
+    "frameCount": 1,
+    "frameDuration": 6,
+    "bounds": {
+      "left": 103,
+      "top": 53,
+      "right": 280,
+      "bottom": 373,
+      "width": 178,
+      "height": 321
+    }
+  },
+  "blockCrouch": {
+    "frameCount": 1,
+    "frameDuration": 6,
+    "bounds": {
+      "left": 108,
+      "top": 143,
+      "right": 275,
+      "bottom": 374,
+      "width": 168,
+      "height": 232
+    }
+  },
+  "gifFrames": 39
+}
