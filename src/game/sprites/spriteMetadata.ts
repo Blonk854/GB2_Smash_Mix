@@ -67,6 +67,7 @@ export const SPRITE_ANIMATIONS = {
   forwardAttack1L: anim('forwardAttack1L', 3, 3, false),
   attack1M: anim('attack1M', 5, 4, false),
   attack1H: anim('attack1H', 6, 4, false),
+  forwardAttack1H: anim('forwardAttack1H', 3, 4, false),
   attack2L: anim('attack2L', 4, 3, false),
   attack2M: anim('attack2M', 5, 4, false),
   attack2H: anim('attack2H', 6, 5, false),
@@ -134,9 +135,12 @@ const lorenaStances: Partial<Record<AnimationId, SpriteAnimationMeta>> = {
   neutralJump: { ...SPRITE_ANIMATIONS.neutralJump },
   forwardJump: { ...SPRITE_ANIMATIONS.forwardJump, frameCount: 7, frameDuration: 6 },
   jumpLand: { ...SPRITE_ANIMATIONS.jumpLand, frameCount: 1 },
+  wallJump: { ...SPRITE_ANIMATIONS.wallJump, frameCount: 1, frameDuration: 6 },
   attack1L: { ...SPRITE_ANIMATIONS.attack1L, frameCount: 3 },
   forwardAttack1L: { ...SPRITE_ANIMATIONS.forwardAttack1L, frameCount: 3 },
   attack1M: { ...SPRITE_ANIMATIONS.attack1M, frameCount: 3, frameWidth: 224 },
+  attack1H: { ...SPRITE_ANIMATIONS.attack1H, frameCount: 3, frameWidth: 224 },
+  forwardAttack1H: { ...SPRITE_ANIMATIONS.forwardAttack1H, frameCount: 3 },
 };
 
 export function animationFor(character: CharacterId, id: AnimationId): SpriteAnimationMeta {

@@ -43,7 +43,7 @@ const ANIMATION_GROUPS: ReadonlyArray<{ label: string; ids: ReadonlyArray<Animat
   },
   {
     label: 'Standing Attacks',
-    ids: ['attack1L', 'forwardAttack1L', 'attack1M', 'attack1H', 'attack2L', 'attack2M', 'attack2H'],
+    ids: ['attack1L', 'forwardAttack1L', 'attack1M', 'attack1H', 'forwardAttack1H', 'attack2L', 'attack2M', 'attack2H'],
   },
   {
     label: 'Crouch & Air',

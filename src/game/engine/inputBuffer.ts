@@ -254,6 +254,38 @@ export function consumeBufferedSpecial(f: FighterRuntime, airborne: boolean): Mo
   return move ? (f.charId === 'soy' ? soySpecial(move, sp.button) : move) : null;
 }
 
+function resolveLorenaCommandNormal(
+  f: FighterRuntime,
+  button: MoveButton,
+  input: InputState,
+  crouching: boolean,
+  airborne: boolean
+): MoveData | null {
+  if (f.charId !== 'lorena' || airborne || crouching || toRelativeNumpad(input, f.facing) !== 6) {
+    return null;
+  }
+  const cfg = CHARACTERS.lorena;
+  if (button === 'a1L') {
+    return {
+      ...cfg.moves.a1L,
+      name: 'Forward Elbow',
+      anim: 'forwardAttack1L',
+      hitLevel: 'mid',
+      hitbox: { x: 14, y: -138, w: 42, h: 36 },
+    };
+  }
+  if (button === 'a1H') {
+    return {
+      ...cfg.moves.a1H,
+      name: 'Double Palm',
+      anim: 'forwardAttack1H',
+      hitLevel: 'mid',
+      hitbox: { x: 22, y: -138, w: 54, h: 38 },
+    };
+  }
+  return null;
+}
+
 export function consumeBufferedNormal(
   f: FighterRuntime,
   input: InputState,
@@ -271,21 +303,8 @@ export function consumeBufferedNormal(
       return soyNormal(cfg, norm.button, 'close');
     }
   }
-  if (
-    f.charId === 'lorena' &&
-    !airborne &&
-    !crouching &&
-    norm.button === 'a1L' &&
-    toRelativeNumpad(input, f.facing) === 6
-  ) {
-    return {
-      ...cfg.moves.a1L,
-      name: 'Forward Elbow',
-      anim: 'forwardAttack1L',
-      hitLevel: 'mid',
-      hitbox: { x: 14, y: -138, w: 42, h: 36 },
-    };
-  }
+  const lorenaCmd = resolveLorenaCommandNormal(f, norm.button, input, crouching, airborne);
+  if (lorenaCmd) return lorenaCmd;
   return resolveNormalMove(cfg, norm.button, crouching, airborne);
 }
 
@@ -303,12 +322,10 @@ export function consumeBufferedCancelMove(
   if (sp) return sp;
 
   if (!airborne && f.inputBuffer.normal && f.inputBuffer.normal.ttl > 0) {
-    const candidate = resolveNormalMove(
-      CHARACTERS[f.charId],
-      f.inputBuffer.normal.button,
-      f.inputBuffer.normal.crouching || input.down,
-      false
-    );
+    const crouching = f.inputBuffer.normal.crouching || input.down;
+    const candidate =
+      resolveLorenaCommandNormal(f, f.inputBuffer.normal.button, input, crouching, false) ??
+      resolveNormalMove(CHARACTERS[f.charId], f.inputBuffer.normal.button, crouching, false);
     if (canChainCancel(currentMove, candidate)) {
       return candidate;
     }

@@ -101,12 +101,29 @@ function stepAttackState(
   return true;
 }
 
+const LORENA_WALL_JUMP_CLING_TICKS = 6;
+
 function stepAirborneState(
   state: MatchState,
   f: FighterRuntime,
   cfg: CharacterConfig,
   input: InputState
 ): void {
+  // Hold Lorena flush against the wall for a crisp cling pose before pushing off into forwardJump.
+  if (f.state === 'WALL_JUMP' && f.charId === 'lorena') {
+    if (f.stateFrame < LORENA_WALL_JUMP_CLING_TICKS) {
+      f.vx = 0;
+      f.vy = 0;
+      return;
+    }
+    f.vx = f.facing * cfg.wallJumpVx;
+    f.vy = cfg.wallJumpVy;
+    f.state = 'JUMP';
+    f.stateFrame = 0;
+    setAnim(f, 'forwardJump', true);
+    spawnEffect(state, 'dust', f.x, f.y - 50, cfg.accentColor, f.facing);
+  }
+
   const airMove = tryStartAttack(f, input, true);
   if (airMove) {
     beginMove(state, f, airMove);
@@ -124,11 +141,17 @@ function stepAirborneState(
   ) {
     const fromLeftWall = f.x <= ARENA_LEFT + 22;
     f.wallJumpUsed = true;
-    f.vx = fromLeftWall ? cfg.wallJumpVx : -cfg.wallJumpVx;
-    f.vy = cfg.wallJumpVy;
     f.facing = fromLeftWall ? 1 : -1;
     f.state = 'WALL_JUMP';
     f.stateFrame = 0;
+    if (f.charId === 'lorena') {
+      f.x = fromLeftWall ? ARENA_LEFT : ARENA_RIGHT;
+      f.vx = 0;
+      f.vy = 0;
+    } else {
+      f.vx = fromLeftWall ? cfg.wallJumpVx : -cfg.wallJumpVx;
+      f.vy = cfg.wallJumpVy;
+    }
     setAnim(f, 'wallJump', true);
     spawnEffect(state, 'dust', f.x, f.y - 50, cfg.accentColor, f.facing);
     state.audioEvents.push('wallJump');

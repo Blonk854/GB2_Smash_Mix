@@ -77,7 +77,11 @@ export function advanceAnimation(f: FighterRuntime): boolean {
     f.charId === 'lorena' &&
     f.state === 'ATTACK' &&
     f.currentMove &&
-    (f.animId === 'attack1L' || f.animId === 'forwardAttack1L' || f.animId === 'attack1M')
+    (f.animId === 'attack1L' ||
+      f.animId === 'forwardAttack1L' ||
+      f.animId === 'attack1M' ||
+      f.animId === 'attack1H' ||
+      f.animId === 'forwardAttack1H')
   ) {
     const m = f.currentMove;
     const activeFrame = f.stateFrame - m.startup;
